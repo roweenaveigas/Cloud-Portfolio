@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Roweena Veigas · Server 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0a0e1a;
+  --surface:#111827;
+  --accent:#c9a84c;
+  --accent2:#e8c97a;
+  --text:#e8e6e0;
+  --muted:#8a8a9a;
+}
+body {background:var(--bg);color:var(--text);font-family:'DM Sans';margin:0;}
+
+.server-badge{
+position:fixed;top:1rem;right:1rem;
+background:var(--accent);color:black;
+padding:6px 14px;font-size:12px;
+}
+
+.page-header{padding:60px;}
+.page-title{font-family:'Playfair Display';font-size:48px;}
+.page-title span{color:var(--accent);}
+.page-subtitle{color:var(--muted);max-width:500px;}
+
+.projects{padding:40px 60px;}
+.card{
+background:var(--surface);
+padding:25px;margin-bottom:20px;
+border:1px solid #222;
+}
+.title{font-size:22px;font-family:'Playfair Display';}
+.desc{color:var(--muted);margin-top:10px;}
+.tags span{
+border:1px solid var(--accent);
+padding:3px 8px;margin:3px;
+font-size:12px;color:var(--accent);
+display:inline-block;
+}
+/* Smooth fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover effect */
+.card {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(201,168,76,0.15);
+}
+
+/* Subtle glow line */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="server-badge">Server 2</div>
+
+<div class="page-header">
+<h1 class="page-title">My <span>Projects</span></h1>
+<p class="page-subtitle">
+A collection of projects showcasing web development, data analysis, and cloud deployment skills.
+</p>
+</div>
+
+<div class="projects">
+
+<!-- CLOUD PROJECT -->
+<div class="card">
+<div class="title">Cloud Portfolio Deployment</div>
+<div class="desc">
+A highly available portfolio website deployed on AWS using two EC2 instances placed in different availability zones. 
+An Application Load Balancer distributes incoming traffic across both instances to ensure continuous availability. 
+Health checks are configured to automatically detect failures and redirect traffic to the healthy instance, 
+demonstrating fault tolerance and load balancing. This project highlights core cloud concepts such as scalability, 
+high availability, and infrastructure reliability.
+</div>
+<div class="tags">
+<span>AWS EC2</span><span>Load Balancer</span><span>Fault Tolerance</span><span>HTML/CSS</span>
+</div>
+</div>
+
+<!-- EVMATE -->
+<div class="card">
+<div class="title">EVMate</div>
+<div class="desc">
+EVMate is a smart assistance system designed for electric vehicle users. It helps users locate nearby charging stations, 
+estimate charging time based on battery levels, and optimize travel routes for efficiency. The system integrates mapping 
+services to provide real-time location-based recommendations. This project demonstrates problem-solving in sustainable 
+technology and showcases the use of APIs and logical computation for route optimization.
+</div>
+<div class="tags">
+<span>Python</span><span>Maps API</span><span>Optimization</span><span>Web App</span>
+</div>
+</div>
+
+<!-- JOURNEYCRAFT -->
+<div class="card">
+<div class="title">JourneyCraft</div>
+<div class="desc">
+JourneyCraft is a travel planning application that generates personalized itineraries based on user inputs such as 
+budget, interests, and duration of travel. The system uses basic algorithmic logic to recommend destinations, 
+activities, and schedules, making trip planning easier and more efficient. This project demonstrates user-centered 
+design, algorithm implementation, and structured data handling.
+</div>
+<div class="tags">
+<span>Java</span><span>Algorithms</span><span>UI Design</span>
+</div>
+</div>
+
+<!-- SPOTIFY DASHBOARD -->
+<div class="card">
+<div class="title">Spotify Dashboard</div>
+<div class="desc">
+A data visualization project built using a Spotify dataset to analyze music trends, popular artists, and song features. 
+The dashboard uses Python libraries such as Pandas and Matplotlib to clean, process, and visualize the data. 
+It provides insights into listening patterns and music characteristics through charts and graphs, demonstrating 
+practical application of data analysis and visualization techniques.
+</div>
+<div class="tags">
+<span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Data Analysis</span>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{figures/load_balancer.png}
+    \caption{Load balancer configuration}
+    \includegraphics[width=0.45\linewidth]{figures/health_check.png}
+    \caption{Healthy targets}
+\end{figure}
